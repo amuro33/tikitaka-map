@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>티키타카 설계도</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f5f2;--card:#fff;--ink:#22252b;--soft:#5f6570;--line:#d3d1ca;--in:#8a5a12;--in-bg:#f7ecd8;--core:#1f6f5c;--core-bg:#dcefe8;--out:#3d5a9e;--out-bg:#e2e8f6}
+@media(prefers-color-scheme:dark){:root{--bg:#17191c;--card:#22252a;--ink:#ecebe7;--soft:#a9afb9;--line:#41464e;--in:#e0b56c;--in-bg:#33291a;--core:#7cc9b3;--core-bg:#1b322c;--out:#a3b8ec;--out-bg:#222b40}}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1000px;padding:28px 16px 72px;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+h1{font-size:26px;line-height:1.3;margin:0 0 6px}h2{font-size:21px;margin:56px 0 4px}h3{font-size:17px;margin:0}p{margin:4px 0}.soft{color:var(--soft);font-size:15px;max-width:42em}a{color:var(--core)}
+:focus-visible{outline:2px solid var(--core);outline-offset:2px}
+
+/* 시스템 구성 */
+.sys{display:grid;grid-template-columns:minmax(0,1fr) 84px minmax(0,1.35fr) 84px minmax(0,1fr);grid-template-areas:"s1 a1 s2 a2 s3" ". . a3 . ." "s4 a4 s5 a5 s6" ". . a6 . ." ". . s7 . .";align-items:center;margin-top:20px}
+.s1{grid-area:s1}.s2{grid-area:s2}.s3{grid-area:s3}.s4{grid-area:s4}.s5{grid-area:s5}.s6{grid-area:s6}.a1{grid-area:a1}.a2{grid-area:a2}.a3{grid-area:a3}.a4{grid-area:a4}.a5{grid-area:a5}.a6{grid-area:a6}.s7{grid-area:s7}.node em{font-style:normal;font-size:12px;color:var(--soft);white-space:nowrap;border:1px dashed var(--soft);border-radius:6px;padding:0 6px}.node em.g{border-style:solid;border-color:var(--core);color:var(--core)}
+.node{--c:var(--line);--bgc:var(--card);border:1.5px solid var(--c);background:var(--bgc);border-radius:16px;padding:14px 16px;min-width:0;font-size:14px}
+.node.core{--c:var(--core);--bgc:var(--core-bg)}.node.out{--c:var(--out);--bgc:var(--out-bg)}.node.ext{--c:var(--soft);--bgc:transparent;border-style:dashed}
+.core>h3{color:var(--core)}.out>h3{color:var(--out)}.s2>h3,.s5>h3{font-size:20px}.node p{color:var(--soft);margin:0 0 6px}.node ul{list-style:none;margin:0;padding:0}.node li{padding:2px 0}.node b{font-weight:600}
+.node dl{margin:10px 0 0}.node dt{font-size:13px;color:var(--soft)}.node dd{margin:0 0 4px;font-weight:600}.node i{font-style:normal;font-weight:400;font-size:12px;color:var(--soft);white-space:nowrap}.node a{color:inherit}
+.ic{display:flex;align-items:center;gap:8px}.ic svg{flex:none;width:24px;height:30px}
+.heads{float:right;display:flex;margin:-2px -4px 0 8px}.heads svg{width:54px;height:54px;border-radius:50%;border:2px solid var(--out-bg)}.heads svg+svg{margin-left:-12px}
+.link{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;line-height:1.35;color:var(--soft);text-align:center;padding:0 6px}.link svg{width:60px}.link svg path{fill:none;stroke:currentColor;stroke-width:1.6}
+.link.down{flex-direction:row;justify-content:center;gap:12px;padding:8px 0}.link.down svg{width:12px;height:44px}
+.keep{margin-top:18px;font-size:14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}.keep h3{font-size:15px}.keep p{color:var(--soft);margin:0}.keep ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;width:100%}.keep li{padding:4px 12px;border:1px dashed var(--soft);border-radius:8px}
+
+/* 말이 나오기까지 */
+.map{display:grid;grid-template-columns:1fr 28px 1.35fr 28px 1fr;align-items:start;margin:20px 0 0}
+.part{border-radius:16px;padding:14px;background:var(--bgc);border:1.5px solid var(--c);min-width:0}
+.in,.me{--c:var(--in);--bgc:var(--in-bg)}.core{--c:var(--core);--bgc:var(--core-bg)}.out{--c:var(--out);--bgc:var(--out-bg)}
+.part>h3{color:var(--c)}.part>p{font-size:14px;margin:0 0 10px;color:var(--soft)}
+.part h4{font-size:14px;font-weight:600;margin:14px 0 6px;color:var(--c)}
+details{background:var(--card);border-radius:10px;margin-top:8px}
+summary{list-style:none;cursor:pointer;padding:9px 12px;min-height:44px;display:flex;align-items:center;gap:8px;border-radius:10px;font-weight:600;font-size:15px;line-height:1.35}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;margin-left:auto;width:7px;height:7px;border:solid var(--soft);border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translate(-2px,-2px)}
+details[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+details p{font-size:14px;padding:0 12px 11px;margin:0}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}.slots details{border:1.5px dashed var(--core);margin:0}
+.steps details{counter-increment:n}.steps summary::before{content:counter(n);flex:none;width:22px;height:22px;border-radius:50%;background:var(--core);color:var(--bg);font-size:13px;display:grid;place-items:center}
+.go{align-self:center;justify-self:center;width:18px;color:var(--soft)}
+.back{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 0;font-size:14px;color:var(--soft);text-align:center}.back svg{flex:none;width:22px}
+
+/* 따라가 보기 */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+button{min-height:44px;padding:6px 14px;font:inherit;font-size:15px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;cursor:pointer}button[aria-pressed=true]{background:var(--core);border-color:var(--core);color:var(--bg);font-weight:600}
+#flow{list-style:none;margin:0;padding:0;max-width:640px}
+#flow li{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:0 0 18px;position:relative}
+#flow li:not(:last-child)::before{content:"";position:absolute;left:38px;top:30px;bottom:2px;border-left:1.5px solid var(--line)}
+#flow i{font-style:normal;font-size:13px;font-weight:600;text-align:center;height:28px;line-height:26px;border-radius:8px;border:1px solid var(--c);background:var(--bgc);color:var(--c)}
+#flow b{font-weight:600}#flow span{display:block;font-size:15px;color:var(--soft)}
+#say{max-width:640px;margin:0;padding:12px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:15px}
+
+/* 할 수 있는 것 */
+.can{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 40px;margin-top:16px}
+.can section{border-top:1.5px solid var(--ink);padding:10px 0 14px}.can ul{margin:6px 0 0;padding:0;list-style:none;font-size:15px}.can li{padding:4px 0}
+.yet{border-top-style:dashed!important}.yet li{color:var(--soft)}
+ul.docs{list-style:none;padding:0;margin:12px 0 0}ul.docs li{padding:8px 0}ul.docs span{color:var(--soft);font-size:15px}
+/* 글 파일 지도 */
+.cast{display:grid;grid-template-columns:1fr minmax(70px,.5fr) 1fr 1fr;align-items:center;gap:8px;margin:18px 0 22px;max-width:760px}
+.cast button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 8px;border-radius:16px;min-width:0;line-height:1.35}
+.cast button[aria-pressed=true]{background:var(--core-bg);border-color:var(--core);color:inherit;box-shadow:inset 0 0 0 1px var(--core)}
+.cast svg{width:100%;max-width:132px;height:auto;border-radius:12px}.cast b{font-size:16px;font-weight:600}.cast small{font-size:13px;font-weight:400;color:var(--soft)}
+.tie{font-size:13px;line-height:1.4;text-align:center;color:var(--soft)}.tie::before{content:"";display:block;border-top:2px dashed var(--core);margin:0 -8px 6px}
+.graph{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(52px,20vw,240px);max-width:860px}
+.side{display:flex;flex-direction:column;gap:8px;justify-content:space-between;position:relative}
+#wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible}#wires path{fill:none;stroke:var(--line);stroke-width:1.5}#wires path.on{stroke:var(--core);stroke-width:2.5}
+.side h3{font-size:14px;color:var(--soft);font-weight:600;margin:6px 0 0}
+.side button{display:flex;align-items:center;gap:10px;text-align:left;padding:7px 10px;width:100%;line-height:1.3;min-height:56px;font-weight:600}
+.side small{display:block;font-weight:400;font-size:13px;color:var(--soft)}.side button svg{flex:none;width:32px;height:40px}
+.side button.rel{border-color:var(--core);background:var(--core-bg)}.side button[aria-pressed=true]{background:var(--core);border-color:var(--core);color:var(--bg)}.side button[aria-pressed=true] small{color:inherit}
+#about{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);max-width:860px;font-size:15px}#about b{font-weight:600}#about code{font:13px/1.5 ui-monospace,Consolas,monospace;color:var(--soft);display:block;margin-bottom:4px}
+@media(max-width:759px){.map{grid-template-columns:1fr}.go{transform:rotate(90deg);margin:8px 0}.can{grid-template-columns:1fr}h1{font-size:23px}
+.sys{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px;align-items:stretch;grid-template-areas:"s1 s3" "a1 a2" "s2 s2" "a3 a3" "s5 s5" "a4 a5" "s4 s6" "s7 s7"}.a6{display:none!important}.s7{margin-top:10px}.node{padding:12px}.link{flex-direction:row;justify-content:center;gap:0;padding:8px 0}.link.down{gap:12px}.link:not(.down) svg{width:44px;transform:rotate(90deg);margin:16px -12px}.link.a4 svg{transform:rotate(-90deg)}
+.cast{grid-template-columns:1fr 62px 1fr;gap:6px}.cast button:last-child{grid-column:1/-1;flex-direction:row;gap:12px;justify-content:flex-start}.cast button:last-child svg{width:56px}.tie{font-size:12px}.side button{padding:6px 8px;gap:8px;font-size:14px}.side button svg{width:26px;height:33px}.side small{font-size:12px}}
+</style></head><body>
+<h1>티키타카 설계도</h1>
+<p class="soft">AI 캐릭터가 채팅에 답하고, 둘이 떠들고, 웹페이지와 게임을 보며 방송해요. 티키타카가 할 말을 정하고, 방송 프로그램이 캐릭터로 보여 줘요.</p>
+
+<h2 style="margin-top:32px">시스템 구성</h2>
+<p class="soft">프로그램은 두 개예요. 티키타카가 할 말을 만들고, 티키타카 방송이 그걸 보여 줘요. 점선 칸은 바깥에서 빌려 쓰는 거예요.</p>
+<div class="sys">
+<div class="node ext s1"><h3>AI</h3><p>대사를 쓰고 고르는 두뇌</p><ul><li><b>시험할 때</b> ChatGPT 로그인</li><li><b>진짜 방송 때</b> 딥시크 (OpenRouter)</li></ul></div>
+<div class="link a1"><span>상황 보내기</span><svg viewBox="0 0 60 12" aria-hidden="true"><path d="M2 6h56M8 1L2 6l6 5M52 1l6 5-6 5"/></svg><span>대사 받기</span></div>
+<div class="node core s2"><h3>티키타카</h3><p>핵심 엔진. 무엇을 하고 뭐라고 말할지 정해요</p><dl><dt>깃허브</dt><dd><a href="https://github.com/amuro33/tikitaka">github.com/amuro33/tikitaka</a> <i>비공개</i></dd><dt>켜지는 주소</dt><dd>localhost:5195</dd></dl></div>
+<div class="link a2"><span>읽기</span><svg viewBox="0 0 60 12" aria-hidden="true"><path d="M2 6h56M8 1L2 6l6 5M52 1l6 5-6 5"/></svg><span>적어 두기</span></div>
+<div class="node s3"><h3>글과 기록</h3><p>티키타카 폴더 안에 있어요</p><ul><li class="ic" data-ic="MD">캐릭터 글, 스킬 설명서</li><li class="ic" data-ic="JSON">밈 창고, 방송 기록, 적용한 제안</li></ul></div>
+<div class="link down a3"><span>무슨 일이<br>있었는지</span><svg viewBox="0 0 12 44" aria-hidden="true"><path d="M6 2v40M1 8l5-6 5 6M1 36l5 6 5-6"/></svg><span>할 말과<br>감정</span></div>
+<div class="node ext s4"><h3>목소리, 게임, 웹</h3><p>방송에 쓰는 재료</p><ul><li><b>목소리</b> 일레븐랩스</li><li><b>게임</b> <a href="https://timeleap.586lab.com/">K-타임리프 2000</a></li><li><b>웹페이지</b> 주소를 넣은 곳</li></ul></div>
+<div class="link a4"><span>가져오기</span><svg viewBox="0 0 60 12" aria-hidden="true"><path d="M2 6h56M52 1l6 5-6 5"/></svg></div>
+<div class="node out s5"><div class="heads" id="heads"></div><h3>티키타카 방송</h3><p>말을 캐릭터의 모습, 목소리, 화면으로 바꿔요</p><dl><dt>깃허브</dt><dd><a href="https://github.com/amuro33/tikitaka-live">github.com/amuro33/tikitaka-live</a> <i>비공개</i></dd><dt>켜지는 주소</dt><dd>localhost:5196</dd></dl></div>
+<div class="link a5"><span>보여 주기</span><svg viewBox="0 0 60 12" aria-hidden="true"><path d="M2 6h56M8 1L2 6l6 5M52 1l6 5-6 5"/></svg><span>채팅, 후원</span></div>
+<div class="node s6"><h3>보는 곳</h3><p>모두 브라우저로 열어요</p><ul><li><b>방송 화면</b> <a href="http://localhost:5196/">localhost:5196</a></li><li><b>조종판</b> <a href="http://localhost:5196/studio">/studio</a> 이 컴퓨터만</li><li><b>OBS용 화면</b> /?obs</li><li><b>옆 컴퓨터</b> 같은 공유기만</li></ul></div>
+<div class="link down a6"><span>불러오기</span><svg viewBox="0 0 12 44" aria-hidden="true"><path d="M6 2v40M1 8l5-6 5 6"/></svg></div>
+<div class="node s7"><h3>모델과 에셋</h3><p>티키타카 방송 폴더 안에 있어요</p><ul>
+<li class="ic" data-ic="VRM"><span><b>캐릭터 모델</b> 루미, 미이(에쿠) <em>이 컴퓨터에만</em></span></li>
+<li class="ic" data-ic="동작"><span><b>동작과 표정</b> 몸짓, 미이 표정 <em>이 컴퓨터에만</em></span></li>
+<li class="ic" data-ic="그림"><span><b>배경</b> 혼자용 4장, 합방용 3장 <em class="g">깃허브에 있음</em></span></li>
+<li class="ic" data-ic="음악"><span><b>배경음악</b> MusMus <em class="g">깃허브에 있음</em></span></li></ul></div>
+</div>
+<div class="keep"><h3>깃허브에 안 올라가는 것</h3><p>새 컴퓨터로 옮길 때는 따로 챙겨야 해요.</p><ul><li>캐릭터 모델, 동작, 표정 파일</li><li>AI와 목소리 열쇠</li><li>방송 기록</li><li>하던 게임</li></ul></div>
+
+<h2>말이 나오기까지</h2>
+<p class="soft">채팅이나 게임 같은 일이 생기면 화살표를 따라 말이 되어 나와요. 칸을 누르면 설명이 나와요. 상황마다 어떻게 하는지는 아래 "따라가 보기"에 있어요.</p>
+<div class="map">
+<div class="part in"><h3>들어오는 것</h3><p>이야깃거리가 되는 일</p>
+<details name="m"><summary>채팅과 후원</summary><p>시청자의 말에 답해요. 채팅이 몰리면 마지막 것에, 후원에는 하나도 빠짐없이 답해요.</p></details>
+<details name="m"><summary>웹페이지</summary><p>조종판에 주소를 넣으면 화면에 크게 띄워요. 막아 둔 사이트는 글을 복사해 넣으면 돼요.</p></details>
+<details name="m"><summary>게임 화면</summary><p>화면을 글로 옮겨서 캐릭터에게 알려 줘요. 지금은 K-타임리프 2000 하나예요.</p></details>
+<details name="m"><summary>오늘 날짜와 유행</summary><p>계절과 기념일, 밈 창고, 요즘 화제를 알고 있다가 가끔 꺼내요.</p></details>
+</div>
+<svg class="go" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15M10 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+<div class="part core"><h3>티키타카</h3><p>핵심 엔진. 무엇을 하고 뭐라고 말할지 정해요</p>
+<h4 style="margin-top:0">갈아 끼우는 것</h4>
+<div class="slots">
+<details name="m"><summary>캐릭터</summary><p>성격, 말투, 나이대, 하면 안 되는 말. 루미, 미이, 모과가 있어요.</p></details>
+<details name="m"><summary>스킬</summary><p>무언가를 하면서 떠드는 방법. 웹페이지 보기와 게임하기가 있어요. 어느 캐릭터든 쓸 수 있어요.</p></details>
+</div>
+<h4>말이 나오는 순서</h4>
+<div class="steps">
+<details name="m"><summary>상황 보기</summary><p>방금 무슨 일이 있었는지, 하던 얘기는 뭔지, 오늘 기분은 어떤지 모아요.</p></details>
+<details name="m"><summary>대사 여러 개 쓰기</summary><p>웃기는 방식을 바꿔 가며 후보를 써요. 합방이면 이야기 한 판을 통째로 써요.</p></details>
+<details name="m"><summary>거르고 고르기</summary><p>했던 말과 위험한 말을 빼고, 다른 AI가 가장 재밌는 걸 골라요.</p></details>
+</div>
+<h4>쌓이는 것</h4>
+<details name="m" style="margin:0"><summary>기억과 자가반성</summary><p>지난 방송에서 한 말을 기억하고, 방송이 끝나면 돌아보며 고칠 점을 제안해요. 제안은 직접 적용한 것만 쓰여요.</p></details>
+</div>
+<svg class="go" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15M10 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+<div class="part out"><h3>티키타카 방송</h3><p>말을 캐릭터의 모습과 소리로 바꿔요</p>
+<details name="m"><summary>얼굴과 몸</summary><p>3D 모델이 감정에 맞는 표정과 몸짓을 해요. 루미와 미이의 모델이 달라요.</p></details>
+<details name="m"><summary>목소리와 입 모양</summary><p>대사를 목소리로 읽고, 소리에 맞춰 입을 움직여요.</p></details>
+<details name="m"><summary>방송 화면</summary><p>배경, 자막, 채팅창, 후원 알림, 음악. OBS에서 그대로 쓸 수 있어요.</p></details>
+<details name="m"><summary>조종판</summary><p>방송을 켜고 끄고, 출연자와 배경, 소리 크기, 게임을 골라요. 방송하는 컴퓨터에서만 열려요.</p></details>
+</div>
+</div>
+<p class="back"><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M21 1v6a4 4 0 0 1-4 4H2M7 6l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>시청자가 방송을 보고 다시 말을 걸면 처음부터 되풀이돼요</p>
+
+<h2>따라가 보기</h2>
+<p class="soft">상황을 고르면 어디서 무슨 일이 일어나는지 차례로 보여요.</p>
+<div class="tabs" role="group" aria-label="상황 고르기"></div>
+<ol id="flow" aria-live="polite"></ol><p id="say"></p>
+
+<h2>글 파일 지도</h2>
+<p class="soft">캐릭터와 스킬은 글로 적혀 있어요. 캐릭터를 고르고 글이나 하는 일을 누르면, 서로 이어진 것만 진하게 보여요.</p>
+<div class="cast" role="group" aria-label="캐릭터 고르기"></div>
+<div class="graph" id="graph"><svg id="wires" aria-hidden="true"></svg><div class="side" id="files"></div><div class="side" id="jobs"></div></div>
+<div id="about" aria-live="polite"></div>
+
+<h2>지금 할 수 있는 것</h2>
+<div class="can">
+<section><h3>대화</h3><ul><li>채팅에 답하고, 조용하면 먼저 말 꺼내기</li><li>같은 말 되풀이하지 않기</li><li>하던 얘기 이어 가고, 지난 방송 기억하기</li><li>계절, 기념일, 유행어 알아듣기</li><li>인터넷 말투 섞어 쓰기</li></ul></section>
+<section><h3>방송</h3><ul><li>혼자 방송, 둘이 합방</li><li>표정, 몸짓, 목소리, 입 모양</li><li>배경 바꾸기, 소리 크기 따로 맞추기</li><li>옆 컴퓨터에서 보기, OBS 연결</li></ul></section>
+<section><h3>같이 하기</h3><ul><li>웹페이지를 띄워 놓고 이야기하기</li><li>K-타임리프 2000 직접 플레이하기</li><li>게임 속 전화 받고, 뉴스 보고 반응하기</li><li>모르는 회사 찾아보기</li></ul></section>
+<section class="yet"><h3>나중에 할 일</h3><ul><li>이 화면에서 글 파일을 바로 고치고 되돌리기</li><li>치지직 연결 (지금 채팅과 치즈는 시험용이에요)</li><li>영상 보면서 반응하기</li><li>친해지고 서운해하는, 쌓이는 감정</li><li>게임 속 캐릭터(NPC)로 쓰기</li></ul></section>
+</div>
+
+<h2>더 자세한 내용</h2>
+<ul class="docs"><li><a href="emotion.html">감정 모형</a> <span>쌓이는 감정, 나이대, 계절을 눌러 보기</span></li></ul>
+<script>
+// 상황마다 [어디서, 무슨 일, 덧붙임]. 어디서: me 방송하는 사람, in 들어옴, core 티키타카, out 방송
+const W={me:'나',in:'들어옴',core:'티키타카',out:'방송'}
+const FLOW={
+'채팅이 왔을 때':[[['in','시청자가 말을 걸어요','닉네임은 AI에게 보내지 않아요'],['core','대사를 여러 개 써요','하던 얘기와 그날 기분을 같이 봐요'],['core','거르고 하나를 골라요','했던 말과 위험한 말은 여기서 빠져요'],['out','표정을 지으며 말해요','목소리, 입 모양, 자막이 같이 나와요']],'채팅이 없으면 캐릭터가 먼저 이야기를 꺼내요. 그래도 조용하면 꾸벅꾸벅 졸고, 채팅이 오면 깨요.'],
+'둘이 합방할 때':[[['core','이야기 한 판을 통째로 써요','7~9줄이에요. 한 줄씩 지으면 얘기가 쌓이지 않아요'],['out','둘이 번갈아 말해요','한 명이 말하면 다른 한 명은 들어요'],['core','말하는 동안 다음 판을 써 둬요','그래서 쉬지 않고 이어져요'],['in','채팅이나 후원이 끼어들어요',''],['out','둘이 두세 줄로 답하고 돌아와요','']],'둘이 어떤 사이인지는 캐릭터에 적어 둬요. 서로 원하는 게 달라야 재밌어요.'],
+'웹페이지를 볼 때':[[['me','조종판에 주소를 넣어요',''],['core','이야기할 곳을 골라요','여섯 곳까지예요'],['out','보고 싶은 까닭을 말하고 열어요','마우스로 짚고 조금씩 내리면서 봐요'],['core','보이는 것만 이야기해요','화면에 없는 숫자나 값은 버려요'],['out','마무리 말을 하고 닫아요','']],'지켜야 할 것 하나: 모든 행동은 멘트와 이어져요.'],
+'게임을 할 때':[[['in','게임 화면을 글로 옮겨요',''],['core','무엇을 할지 골라요','앞일은 모른 채, 화면에서 본 것만으로 골라요'],['out','먼저 말하고, 그다음 눌러요','말을 못 지었으면 사고팔지 않아요'],['in','전화나 뉴스가 끼어들어요','게임을 멈추고 듣거나 봐요'],['core','맞장구치고 결과에 반응해요','']],'처음부터 시작하면 인트로를 같이 보고, 이어서 하면 건너뛰어요.'],
+'방송이 끝나면':[[['core','방송 요약이 저절로 생겨요',''],['me','원하면 코멘트를 달아요','대사마다 좋아요와 별로도 누를 수 있어요'],['core','자가반성을 돌려요','원하는 방송만 골라서 해요'],['me','마음에 드는 제안만 적용해요','언제든 되돌릴 수 있어요'],['core','다음 방송 대사에 쓰여요','']],'성격과 금지 사항은 자가반성으로 바뀌지 않아요.']}
+const $=q=>document.querySelector(q)
+const go=k=>{const [steps,say]=FLOW[k];$('#flow').innerHTML=steps.map(([w,t,s])=>`<li><i class="${w}">${W[w]}</i><div><b>${t}</b>${s?`<span>${s}</span>`:''}</div></li>`).join('');$('#say').textContent=say;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===k))}
+for(const k in FLOW){const b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=()=>go(k);$('.tabs').append(b)}
+go('채팅이 왔을 때')
+
+// ---- 글 파일 지도 ----
+// 캐릭터 그림. 루미와 미이는 방송 모델의 생김새를 따라 그렸고, 모과는 모델이 없어 임시 그림이다
+const flip=s=>s+`<g transform="translate(160) scale(-1 1)">${s}</g>`
+const girl=c=>`<svg viewBox="0 0 160 160" role="img" aria-label="${c.name} 그림"><rect width="160" height="160" fill="${c.bg}"/>${c.back}
+<path d="M34 86C28 44 54 25 80 25S132 44 126 86L120 116H40Z" fill="${c.dark}"/>${c.body}
+<path d="M71 112h18v18q-9 8-18 0Z" fill="#f0c4b4"/>
+<path d="M47 78C47 106 66 125 80 125S113 106 113 78C113 56 98 46 80 46S47 56 47 78Z" fill="#fde4d8"/>
+${flip(`<path d="M37 60C31 34 34 15 41 9C54 14 66 27 71 38Z" fill="${c.hair}"/><path d="M43 50C40 34 41 24 44 20C52 25 58 32 61 39Z" fill="${c.ear}"/><ellipse cx="58" cy="105" rx="6" ry="3.2" fill="#f3a99b" opacity=".6"/><ellipse cx="65" cy="92" rx="6.6" ry="9" fill="${c.eye}"/><ellipse cx="65" cy="94" rx="3" ry="5.4" fill="${c.pupil}"/><path d="M56 87Q64 79 73 86" fill="none" stroke="${c.lash}" stroke-width="3" stroke-linecap="round"/>`)}
+<circle cx="62.6" cy="88.5" r="2.2" fill="#fff"/><circle cx="92.6" cy="88.5" r="2.2" fill="#fff"/>${c.mouth}
+<path d="M38 96C32 48 56 30 80 30S128 48 122 96C116 88 112 78 110 66C107 74 103 78 97 80C98 72 95 64 92 58C88 70 82 77 73 80C74 72 73 66 71 60C66 72 59 78 52 80C49 86 44 92 38 96Z" fill="${c.hair}"/>
+<path d="M56 48Q66 38 80 37" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".35"/>${c.top}</svg>`
+const PIC={
+lumi:girl({name:'루미',bg:'#dfe5f2',hair:'#a3909f',dark:'#7f6d7c',ear:'#f4eef2',eye:'#3f9be0',pupil:'#123a6b',lash:'#3a2f38',
+back:flip('<path d="M40 100C16 96 4 116 14 146C28 146 44 128 46 108Z" fill="#a3909f"/><path d="M39 97l8 3-3 10-8-4Z" fill="#2c2930"/>'),
+body:'<path d="M24 160C26 138 50 128 80 128S134 138 136 160Z" fill="#d8d3dc"/><path d="M56 160L62 126H98L104 160Z" fill="#2c2930"/>'+flip('<path d="M60 122L52 134L62 148L71 132Z" fill="#2c2930"/><path d="M36 140L44 134L50 160H40Z" fill="#2c2930"/>'),
+mouth:'<path d="M75 111q5 3.5 10 0" fill="none" stroke="#a04b45" stroke-width="2.4" stroke-linecap="round"/>',
+top:'<path d="M104 52l9-7-3 6 7-1-10 9 3-6Z" fill="#e9e6ee" stroke="#5d5160"/>'}),
+mio:girl({name:'미이',bg:'#e6dcf0',hair:'#e6bfa3',dark:'#c79a80',ear:'#f7d3cd',eye:'#e88497',pupil:'#9c3f56',lash:'#6d4438',
+back:flip('<path d="M42 74C14 92 4 128 8 160H54Z" fill="#d8ab90"/><path d="M30 104Q18 130 22 160" fill="none" stroke="#c79a80" stroke-width="3"/>'),
+body:'<path d="M32 160C34 138 54 128 80 128S126 138 128 160Z" fill="#33313a"/>'+flip('<path d="M80 134L62 124L54 140L74 148Z" fill="#a9a8b2"/>')+'<path d="M76 134h8l3 18-7 8-7-8Z" fill="#df7f8d"/>',
+mouth:'<path d="M74 111q3 3 6 0q3 3 6 0" fill="none" stroke="#a04b45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+top:'<path d="M80 31C74 18 82 8 94 12C84 14 82 22 85 31Z" fill="#e6bfa3"/><path d="M47 55Q80 28 113 55" fill="none" stroke="#33313a" stroke-width="6"/><path d="M112 54l12-8v14Zl-10 10h14Z" fill="#33313a"/>'}),
+mogwa:'<svg viewBox="0 0 160 160" role="img" aria-label="모과 임시 그림"><rect width="160" height="160" fill="#e3ead2"/><path d="M80 34C84 20 98 14 112 18C108 32 94 38 80 34Z" fill="#6f9a52"/><path d="M80 38V26" stroke="#7a5a2c" stroke-width="5" stroke-linecap="round"/><path d="M80 38C98 28 132 44 134 86C136 124 110 146 80 146S24 124 26 86C28 44 62 28 80 38Z" fill="#f0cf5a"/><path d="M44 66Q52 52 66 48" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".5"/><ellipse cx="60" cy="90" rx="6" ry="8" fill="#4c3a14"/><ellipse cx="100" cy="90" rx="6" ry="8" fill="#4c3a14"/><path d="M66 110q14 14 28 0" fill="none" stroke="#4c3a14" stroke-width="4" stroke-linecap="round"/><ellipse cx="46" cy="106" rx="9" ry="5" fill="#e99a4c" opacity=".6"/><ellipse cx="114" cy="106" rx="9" ry="5" fill="#e99a4c" opacity=".6"/></svg>'}
+const CAST={lumi:['루미','우기기 좋아하는 수리 반장'],mio:['미이','무덤덤한 분실물 지킴이'],mogwa:['모과','자신감이 앞서는 초보']}
+const icon=(t,c)=>`<svg viewBox="0 0 32 40" aria-hidden="true"><path d="M3 1h18l9 9v26a3 3 0 0 1-3 3H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Z" fill="#fff" stroke="${c}" stroke-width="1.6"/><path d="M21 1v7a2 2 0 0 0 2 2h7Z" fill="${c}"/><path d="M6 14h13M6 18.500h9" stroke="#c4c2bb" stroke-width="1.8" stroke-linecap="round"/><rect x="1" y="23" width="30" height="12" fill="${c}" stroke="#fff" stroke-width="1.2"/><text x="16" y="32.300" text-anchor="middle" font-size="9.500" font-weight="700" font-family="system-ui,sans-serif" fill="#fff">${t}</text></svg>`
+// [이름, 한 줄, 주소, 설명, 이럴 때 고쳐요]. 엔진이 실제로 읽는 곳을 보고 이었다
+const FILE={
+persona:['성격.md','어떤 사람인지','packs/{c}/성격.md','무엇을 믿고, 어떻게 말하고, 어디가 허술한지 적어요. 가장 많은 일에 쓰여요.','말투가 딱딱하거나 그 캐릭터답지 않을 때'],
+sample:['예시.md','대사 모음','packs/{c}/예시.md','그 캐릭터다운 대사를 모아 둬요. 쓸 때마다 몇 개만 뽑아서 보여 줘요. 재미에 가장 크게 보탬이 돼요.','더 웃겼으면 할 때'],
+never:['금지.md','안 하는 것','packs/{c}/금지.md','절대 하지 않는 말과 행동이에요. 대사를 쓸 때 한 번, 고를 때 한 번 더 봐요.','안 했으면 하는 말이 나올 때'],
+info:['pack.json','설정','packs/{c}/pack.json','이름, 나이대, 말버릇, 금지어, 이야깃거리, 친구 사이가 들어 있어요. md는 아니지만 늘 같이 쓰여요.','말버릇이나 나이대, 둘 사이를 바꿀 때'],
+web:['설명서.md','웹페이지 보기','skills/web/설명서.md','무엇을 골라 어떤 순서로 이야기할지 적어요. 말투는 없어서 어느 캐릭터든 같이 써요.','페이지를 보는 방식이 아쉬울 때'],
+game:['설명서.md','게임하기','skills/game/설명서.md','고르기, 전화 받기, 뉴스 보기를 어떻게 할지 적어요. 어느 캐릭터든 같이 써요.','게임 중 반응이 아쉬울 때']}
+const ALL=['persona','sample','never','info']
+const JOB={
+talk:['말하기','채팅 답, 혼잣말',ALL,'네 가지를 한꺼번에 보고 대사 후보를 여러 개 써요.'],
+pick:['말 고르기','가장 재밌는 것',['never','info'],'금지한 것과 나이대에 맞지 않는 말을 빼고 하나를 골라요.'],
+duo:['합방 대본','둘이 주고받기',ALL,''],
+web:['웹페이지 보기','띄워 놓고 이야기',[...ALL,'web'],'설명서가 순서를 정하고, 캐릭터 글이 말투를 정해요.'],
+game:['게임하기','고르고 말하기',[...ALL,'game'],'설명서가 할 일을 정하고, 캐릭터 글이 말투를 정해요. 무엇을 할지 고를 때는 캐릭터 글 중에서 성격만 봐요.'],
+day:['방송 밖 하루','그동안 있던 일',['persona','never','info'],'방송을 켤 때 그동안 있었던 일과 오늘 기분을 지어요.'],
+learn:['자가반성','고칠 점 제안',['persona','never','info'],'지난 방송을 성격과 견줘 보고 제안해요. 글은 읽기만 하고 고치지 않아요.']}
+let who='mio',sel=['f','persona']
+const related=()=>sel[0]==='f'?Object.keys(JOB).filter(j=>JOB[j][2].includes(sel[1])):JOB[sel[1]][2]
+function wires(){const g=$('#graph').getBoundingClientRect();$('#wires').innerHTML=Object.entries(JOB).flatMap(([j,v])=>v[2].map(f=>[f,j])).map(([f,j])=>{const a=$(`[data-f=${f}]`).getBoundingClientRect(),b=$(`[data-j=${j}]`).getBoundingClientRect(),x=a.right-g.left,y=a.top+a.height/2-g.top,X=b.left-g.left,Y=b.top+b.height/2-g.top,m=(x+X)/2;return [sel[0]==='f'?f===sel[1]:j===sel[1],`M${x} ${y}C${m} ${y} ${m} ${Y} ${X} ${Y}`]}).sort((a,b)=>a[0]-b[0]).map(([on,d])=>`<path class="${on?'on':''}" d="${d}"/>`).join('')}
+function paint(){const rel=related(),[k,id]=sel
+document.querySelectorAll('.cast button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===who))
+document.querySelectorAll('.side button').forEach(b=>{const f=b.dataset.f,j=b.dataset.j,me=k==='f'?f===id:j===id;b.setAttribute('aria-pressed',me);b.classList.toggle('rel',!me&&rel.includes(k==='f'?j:f))})
+const n=CAST[who][0]
+$('#about').innerHTML=k==='f'?`<code>${FILE[id][2].replace('{c}',who)}</code><b>${id==='web'||id==='game'?FILE[id][1]+' 설명서':n+'의 '+FILE[id][0]}</b><p>${FILE[id][3]}</p><p><b>이럴 때 고쳐요</b> ${FILE[id][4]}</p>`
+:`<b>${JOB[id][0]}</b><p>${id==='duo'?(who==='mogwa'?'모과는 친구로 적어 둔 캐릭터가 아직 없어요. 합방은 되지만 둘 사이 이야기는 없어요.':'루미와 미이의 글을 모두 읽고 이야기 한 판을 써요. 둘이 어떤 사이인지는 양쪽 pack.json에 적혀 있어요.'):JOB[id][3]}</p><p><b>읽는 글</b> ${JOB[id][2].map(f=>f==='web'||f==='game'?FILE[f][1]+' 설명서':FILE[f][0]).join(', ')}</p>`
+wires()}
+const pick=(c,l)=>`<button type="button" data-c="${c}">${PIC[c]}<b>${CAST[c][0]}</b><small>${CAST[c][1]}</small></button>${l||''}`
+$('.cast').innerHTML=pick('lumi','<div class="tie">매일 싸우는 오래된 친구</div>')+pick('mio')+pick('mogwa')
+const fb=f=>`<button type="button" data-f="${f}">${f==='info'?icon('JSON','#8a5a12'):f==='web'||f==='game'?icon('MD','#3d5a9e'):icon('MD','#1f6f5c')}<span>${FILE[f][0]}<small>${FILE[f][1]}</small></span></button>`
+$('#files').innerHTML='<h3>캐릭터 글</h3>'+ALL.map(fb).join('')+'<h3>스킬 글</h3>'+['web','game'].map(fb).join('')
+$('#jobs').innerHTML='<h3>이 글을 읽고 하는 일</h3>'+Object.keys(JOB).map(j=>`<button type="button" data-j="${j}"><span>${JOB[j][0]}<small>${JOB[j][1]}</small></span></button>`).join('')
+$('#heads').innerHTML=PIC.lumi+PIC.mio;document.querySelectorAll('[data-ic]').forEach(e=>e.insertAdjacentHTML('afterbegin',icon(e.dataset.ic,{MD:'#1f6f5c',JSON:'#8a5a12'}[e.dataset.ic]||'#3d5a9e')))
+$('.cast').onclick=e=>{const b=e.target.closest('[data-c]');if(b){who=b.dataset.c;paint()}}
+$('#graph').onclick=e=>{const b=e.target.closest('button');if(b){sel=b.dataset.f?['f',b.dataset.f]:['j',b.dataset.j];paint()}}
+paint();new ResizeObserver(wires).observe($('#graph'))
+</script></body></html>
