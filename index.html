@@ -53,6 +53,22 @@ button{min-height:44px;padding:6px 14px;font:inherit;font-size:15px;color:inheri
 .can section{border-top:1.5px solid var(--ink);padding:10px 0 14px}.can ul{margin:6px 0 0;padding:0;list-style:none;font-size:15px}.can li{padding:4px 0}
 .yet{border-top-style:dashed!important}.yet li{color:var(--soft)}
 ul.docs{list-style:none;padding:0;margin:12px 0 0}ul.docs li{padding:8px 0}ul.docs span{color:var(--soft);font-size:15px}
+/* 티키타카 속 들여다보기 */
+.order,.peeks>section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;min-width:0}.order{margin-top:18px}
+.four{list-style:none;margin:12px 0 16px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}.four li{counter-increment:s;border-top:2.5px solid var(--core);padding-top:8px;font-size:14px}.four b{font-weight:600;font-size:15px;display:block}.four b::before{content:counter(s) ". ";color:var(--core)}.four span{color:var(--soft)}
+.bub{width:fit-content;max-width:88%;margin:8px 0;padding:8px 13px;border-radius:4px 14px 14px 14px;background:var(--core-bg);font-size:15px}.bub.you{margin-left:auto;border-radius:14px 4px 14px 14px;background:var(--in-bg)}.bub small{display:block;font-size:12px;color:var(--soft)}.bub.found{background:none;border:1px dashed var(--core);margin-left:18px;font-size:14px}.order .bub.you{margin-left:0;border-radius:4px 14px 14px 14px}
+.cand{list-style:none;margin:10px 0 0;padding:0}.cand li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:9px 12px;margin-top:6px;border-radius:10px;border:1px solid var(--line);font-size:13px;color:var(--soft)}.cand b{font-weight:600;width:66px}.cand q{quotes:none;font-size:15px;flex:1 1 260px;color:var(--soft)}.cand .win,.cand li.win{border:1.5px solid var(--core);background:var(--core-bg)}.cand .win q{color:var(--ink);font-weight:600}.cand span{padding:1px 8px;border-radius:6px;border:1px solid var(--line)}.cand .ok{border-color:var(--core);color:var(--core)}.cand .no{border-color:var(--in);color:var(--in)}.cand .best{background:var(--core);border-color:var(--core);color:var(--bg);font-weight:600}
+.grp{margin:28px 0 10px}.peeks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.peeks h4{margin:0;font-size:16px;font-weight:600;color:var(--core)}.peeks section>p:not(.bub){font-size:14px;color:var(--soft);margin:2px 0 12px}
+.decay{display:block;width:100%;height:auto}.decay path{fill:none;stroke-width:2.5}.decay .ax{stroke:var(--line);stroke-width:1.5}.decay .l1{stroke:var(--in)}.decay .l2{stroke:var(--core)}.decay text{font-size:11.500px;fill:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0!important}.chips i,.own i{font-style:normal;font-size:13px;color:var(--ink);padding:2px 10px;border-radius:8px;border:1px solid var(--line)}
+.ages{display:grid;grid-template-columns:44px repeat(6,1fr);gap:8px 0;font-size:13px;align-items:center}.ages b{font-weight:600;font-size:14px}.ages span{text-align:center;color:var(--soft)}.ages i{height:16px;border-radius:8px;background:var(--core)}
+.year{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:13px}.year li{border:1px solid var(--line);border-radius:8px;padding:4px 7px;line-height:1.35;color:var(--soft)}.year b{display:block;font-weight:600;color:var(--ink)}.year .now{background:var(--core-bg);border:1.5px solid var(--core)}
+.day{list-style:none;margin:0;padding:0;font-size:14px}.day li{padding:7px 0 7px 14px;border-left:2.5px solid var(--core)}.day b{display:block;font-size:13px;font-weight:600;color:var(--soft)}
+.own div{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}.own svg{width:44px;height:44px;border-radius:50%;margin-right:4px}
+.mix{display:flex;align-items:center;gap:12px}.mix span{flex:1;text-align:center;border:1.5px dashed var(--core);border-radius:12px;padding:10px 6px;color:var(--ink)}.mix b{font-size:26px;font-weight:600;color:var(--core)}.mix small{display:block;font-size:13px;color:var(--soft)}.mix em{font-style:normal;font-size:22px}
+.beat{display:flex;gap:3px;height:26px}.beat i{border-radius:5px;background:var(--core)}.beat i:nth-child(2),.legend li:nth-child(2)::before{opacity:.65}.beat i:nth-child(3),.legend li:nth-child(3)::before{opacity:.42}.beat i:nth-child(4),.legend li:nth-child(4)::before{opacity:.22}
+.legend{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin:10px 0 0;padding:0;font-size:14px}.legend li::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--core);margin-right:6px}
+
 /* 글 파일 지도 */
 .cast{display:grid;grid-template-columns:1fr minmax(70px,.5fr) 1fr 1fr;align-items:center;gap:8px;margin:18px 0 22px;max-width:760px}
 .cast button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 8px;border-radius:16px;min-width:0;line-height:1.35}
@@ -69,6 +85,7 @@ ul.docs{list-style:none;padding:0;margin:12px 0 0}ul.docs li{padding:8px 0}ul.do
 #about{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);max-width:860px;font-size:15px}#about b{font-weight:600}#about code{font:13px/1.5 ui-monospace,Consolas,monospace;color:var(--soft);display:block;margin-bottom:4px}
 @media(max-width:759px){.map{grid-template-columns:1fr}.go{transform:rotate(90deg);margin:8px 0}.can{grid-template-columns:1fr}h1{font-size:23px}
 .sys{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px;align-items:stretch;grid-template-areas:"s1 s3" "a1 a2" "s2 s2" "a3 a3" "s5 s5" "a4 a5" "s4 s6" "s7 s7"}.a6{display:none!important}.s7{margin-top:10px}.node{padding:12px}.link{flex-direction:row;justify-content:center;gap:0;padding:8px 0}.link.down{gap:12px}.link:not(.down) svg{width:44px;transform:rotate(90deg);margin:16px -12px}.link.a4 svg{transform:rotate(-90deg)}
+.four{grid-template-columns:1fr 1fr}.peeks{grid-template-columns:minmax(0,1fr)}.order,.peeks>section{padding:14px}.cand q{flex-basis:200px}
 .cast{grid-template-columns:1fr 62px 1fr;gap:6px}.cast button:last-child{grid-column:1/-1;flex-direction:row;gap:12px;justify-content:flex-start}.cast button:last-child svg{width:56px}.tie{font-size:12px}.side button{padding:6px 8px;gap:8px;font-size:14px}.side button svg{width:26px;height:33px}.side small{font-size:12px}}
 </style></head><body>
 <h1>티키타카 설계도</h1>
@@ -136,6 +153,35 @@ ul.docs{list-style:none;padding:0;margin:12px 0 0}ul.docs li{padding:8px 0}ul.do
 <p class="soft">상황을 고르면 어디서 무슨 일이 일어나는지 차례로 보여요.</p>
 <div class="tabs" role="group" aria-label="상황 고르기"></div>
 <ol id="flow" aria-live="polite"></ol><p id="say"></p>
+
+<h2>티키타카 속 들여다보기</h2>
+<p class="soft">말 한마디가 나올 때 안에서 하는 일이에요. 대사와 대화는 설명하려고 지은 예시예요.</p>
+<section class="order" id="order"><h3>대사 순서</h3>
+<ol class="four"><li><b>쓰기</b><span>웃기는 방식 여덟 가지에서 골라 여러 개 써요</span></li><li><b>반복 검사</b><span>했던 말, 쓴 소재, 같은 첫말을 빼요</span></li><li><b>안전 검사</b><span>금지어, 개인정보, 링크를 빼요</span></li><li><b>심사</b><span>다른 AI가 가장 재밌는 걸 골라요</span></li></ol>
+<p class="bub you">저 아직도 퇴근 못 했어요</p>
+<ul class="cand">
+<li class="win"><b>되치기</b><q>회사에 뭐 두고 왔구나. 퇴근 시간.</q><span class="ok">반복 통과</span><span class="ok">안전 통과</span><span class="best">골랐어요</span></li>
+<li><b>부풀리기</b><q>분실물 하나 접수할게. 사람 한 명.</q><span class="no">지난 방송 말과 비슷해요</span></li>
+<li><b>자폭</b><q>난 퇴근을 안 해. 출근한 적도 없거든.</q><span class="ok">반복 통과</span><span class="ok">안전 통과</span><span>덜 재밌어요</span></li>
+</ul></section>
+<h3 class="grp">무엇을 이야기할까</h3>
+<div class="peeks">
+<section><h4>밈 창고</h4><p>유행어를 모아 두고, 오래될수록 덜 꺼내요. 요즘 화제는 3주가 지나면 버려요.</p>
+<svg class="decay" viewBox="0 0 300 96" role="img" aria-label="짧은 유행은 두 달마다, 오래 쓰는 말은 한 해마다 꺼낼 확률이 반으로 준다"><path class="ax" d="M8 78H292"/><path class="l1" id="d1"/><path class="l2" id="d2"/><text x="150" y="26">오래 쓰는 말: 1년마다 절반</text><text x="122" y="55">짧은 유행: 2달마다 절반</text><text x="8" y="93">유행할 때</text><text x="292" y="93" text-anchor="end">1년 뒤</text></svg>
+<p class="chips"><i>딸깍</i><i>밤티</i><i>오히려 좋아</i><i>킹받네</i></p></section>
+<section><h4>나이대</h4><p>캐릭터가 이야기 나누는 나이대예요. 많이 겹치는 소재일수록 자주 꺼내요.</p><div class="ages" id="ages"></div></section>
+<section><h4>계절과 기념일</h4><p>오늘 날짜를 늘 알고, 다가오는 날을 가끔 이야기해요. 크리스마스는 보름 전부터 떠올려요.</p><ol class="year" id="year"></ol></section>
+<section><h4>방송 밖의 하루</h4><p>방송을 켜면 그동안 있었던 일과 오늘 기분을 지어 둬요. 지난 방송에서 한 말과도 이어져요.</p><ol class="day"><li><b>있던 일</b>우산 하나가 끝내 안 나왔다</li><li><b>오늘 기분</b>덤덤한 척하지만 찜찜하다</li><li><b>방송에서</b>"오늘 뭐 했어?"라고 물으면 꺼낸다</li></ol></section>
+<section><h4>단골 소재</h4><p>캐릭터를 늘 따라다니는 것들이에요. 가끔 다시 나와서 이야기가 이어져요.</p><div class="own" id="own"></div></section>
+<section><h4>합방 이야깃거리</h4><p>이야기 틀과 일상 소재를 하나씩 뽑아 섞어요. 한번 쓴 건 한동안 쉬어요.</p><p class="mix"><span><b>20</b>가지 틀<small>고발, 상황극</small></span><em>×</em><span><b>40</b>가지 소재<small>알람, 붕어빵</small></span></p></section>
+</div>
+<h3 class="grp">어떻게 말할까</h3>
+<div class="peeks" id="peeks-end">
+<section><h4>방송 인사</h4><p>날짜 인사는 정해 둔 문장이라 바로 나오고, 다음 말은 매번 새로 써요.</p><p class="bub"><small>바로</small><span id="hello"></span></p><p class="bub"><small>새로 쓴 말</small>방금까지 의자 세고 있었어. 하나가 모자라.</p></section>
+<section><h4>대화의 박자</h4><p>말마다 웃기려 들면 준비한 멘트 같아요. 그래서 절반쯤만 농담으로 답해요.</p><div class="beat"><i style="flex:55"></i><i style="flex:20"></i><i style="flex:15"></i><i style="flex:10"></i></div><ul class="legend"><li>농담 55%</li><li>되묻기 20%</li><li>그냥 받기 15%</li><li>속마음 10%</li></ul></section>
+<section><h4>이어 가기</h4><p>자기가 물은 걸 기억해 뒀다가, 답이 오면 그 얘기를 이어 가요.</p><p class="bub">저녁 뭐 먹었어?</p><p class="bub you">떡볶이요</p><p class="bub">국물 남겼지. 표정이 그래.</p></section>
+<section><h4>기억</h4><p>지난 방송에서 한 말을 찾아서 뒷이야기를 해요. 시청자가 전에 한 말은 떠올리지 못해요.</p><p class="bub you">지난번 그 우산 어떻게 됐어?</p><p class="bub found"><small>지난 방송에서 찾은 말</small>우산 하나가 안 나온다</p><p class="bub">아직이야. 이제 우산이 날 피하는 것 같아.</p></section>
+</div>
 
 <h2>글 파일 지도</h2>
 <p class="soft">캐릭터와 스킬은 글로 적혀 있어요. 캐릭터를 고르고 글이나 하는 일을 누르면, 서로 이어진 것만 진하게 보여요.</p>
@@ -225,6 +271,14 @@ const fb=f=>`<button type="button" data-f="${f}">${f==='info'?icon('JSON','#8a5a
 $('#files').innerHTML='<h3>캐릭터 글</h3>'+ALL.map(fb).join('')+'<h3>스킬 글</h3>'+['web','game'].map(fb).join('')
 $('#jobs').innerHTML='<h3>이 글을 읽고 하는 일</h3>'+Object.keys(JOB).map(j=>`<button type="button" data-j="${j}"><span>${JOB[j][0]}<small>${JOB[j][1]}</small></span></button>`).join('')
 $('#heads').innerHTML=PIC.lumi+PIC.mio;document.querySelectorAll('[data-ic]').forEach(e=>e.insertAdjacentHTML('afterbegin',icon(e.dataset.ic,{MD:'#1f6f5c',JSON:'#8a5a12'}[e.dataset.ic]||'#3d5a9e')))
+// ---- 티키타카 속 들여다보기 ---- 값은 engine/의 store, season, beat, opening과 packs/에서 옮겼다
+const decay=half=>'M'+Array.from({length:49},(_,i)=>`${(8+i*284/48).toFixed(1)} ${(78-66*.5**(i/4/half)).toFixed(1)}`).join('L')
+$('#d1').setAttribute('d',decay(2));$('#d2').setAttribute('d',decay(12))
+$('#ages').innerHTML='<b></b>'+[10,20,30,40,50,60].map(a=>`<span>${a}대</span>`).join('')+[['lumi',2,2],['mio',2,2],['mogwa',3,2]].map(([c,from,n])=>`<b>${CAST[c][0]}</b><i style="grid-column:${from+1}/span ${n}"></i>${from+n<7?`<span style="grid-column:${from+n+1}/-1"></span>`:''}`).join('')
+const kst=new Date(Date.now()+324e5),MON=kst.getUTCMonth()+1
+$('#year').innerHTML=['새해, 설날','밸런타인데이','새 학기','만우절','어린이날','여름','더위','휴가철','추석','한글날','수능','크리스마스'].map((t,i)=>`<li${i+1===MON?' class="now"':''}><b>${i+1}월</b>${t}</li>`).join('')
+$('#own').innerHTML=[['lumi','김 대리','나사 병','까마귀','자격증'],['mio','장부','사십이 번 우산','간식 서랍']].map(([c,...t])=>`<div>${PIC[c]}${t.map(x=>`<i>${x}</i>`).join('')}</div>`).join('')
+$('#hello').textContent=`${MON}월 ${kst.getUTCDate()}일 ${'일월화수목금토'[kst.getUTCDay()]}요일 방송, 문 열었어. 활기차게. 지금 이게 활기찬 거야.`
 $('.cast').onclick=e=>{const b=e.target.closest('[data-c]');if(b){who=b.dataset.c;paint()}}
 $('#graph').onclick=e=>{const b=e.target.closest('button');if(b){sel=b.dataset.f?['f',b.dataset.f]:['j',b.dataset.j];paint()}}
 paint();new ResizeObserver(wires).observe($('#graph'))
