@@ -9,8 +9,8 @@ h1{font-size:26px;line-height:1.3;margin:0 0 6px}h2{font-size:21px;margin:56px 0
 :focus-visible{outline:2px solid var(--core);outline-offset:2px}
 
 /* 시스템 구성 */
-.sys{display:grid;grid-template-columns:minmax(0,1fr) 84px minmax(0,1.35fr) 84px minmax(0,1fr);grid-template-areas:"s1 a1 s2 a2 s3" ". . a3 . ." "s4 a4 s5 a5 s6" ". . a6 . ." ". . s7 . .";align-items:center;margin-top:20px}
-.s1{grid-area:s1}.s2{grid-area:s2}.s3{grid-area:s3}.s4{grid-area:s4}.s5{grid-area:s5}.s6{grid-area:s6}.a1{grid-area:a1}.a2{grid-area:a2}.a3{grid-area:a3}.a4{grid-area:a4}.a5{grid-area:a5}.a6{grid-area:a6}.s7{grid-area:s7}.node em{font-style:normal;font-size:12px;color:var(--soft);white-space:nowrap;border:1px dashed var(--soft);border-radius:6px;padding:0 6px}.node em.g{border-style:solid;border-color:var(--core);color:var(--core)}
+.sys{display:grid;grid-template-columns:minmax(0,1fr) 84px minmax(0,1.35fr) 84px minmax(0,1fr);grid-template-areas:"s1 a1 s2 a2 s3" ". . a3 . ." "st a4 s5 a5 s6" "st . a6 . ." "st . s8 . .";align-items:center;margin-top:20px}
+.s1{grid-area:s1}.s2{grid-area:s2}.s3{grid-area:s3}.s4{grid-area:s4}.s5{grid-area:s5}.s6{grid-area:s6}.a1{grid-area:a1}.a2{grid-area:a2}.a3{grid-area:a3}.a4{grid-area:a4}.a5{grid-area:a5}.a6{grid-area:a6}.s7{grid-area:s7}.s8{grid-area:s8}.stack{grid-area:st;display:grid;gap:14px}.stack>.node{grid-area:auto}.node em{font-style:normal;font-size:12px;color:var(--soft);white-space:nowrap;border:1px dashed var(--soft);border-radius:6px;padding:0 6px}.node em.g{border-style:solid;border-color:var(--core);color:var(--core)}
 .node{--c:var(--line);--bgc:var(--card);border:1.5px solid var(--c);background:var(--bgc);border-radius:16px;padding:14px 16px;min-width:0;font-size:14px}
 .node.core{--c:var(--core);--bgc:var(--core-bg)}.node.out{--c:var(--out);--bgc:var(--out-bg)}.node.ext{--c:var(--soft);--bgc:transparent;border-style:dashed}
 .core>h3{color:var(--core)}.out>h3{color:var(--out)}.s2>h3,.s5>h3{font-size:20px}.node p{color:var(--soft);margin:0 0 6px}.node ul{list-style:none;margin:0;padding:0}.node li{padding:2px 0}.node b{font-weight:600}
@@ -53,7 +53,7 @@ button{min-height:44px;padding:6px 14px;font:inherit;font-size:15px;color:inheri
 .can section{border-top:1.5px solid var(--ink);padding:10px 0 14px}.can ul{margin:6px 0 0;padding:0;list-style:none;font-size:15px}.can li{padding:4px 0}
 .yet{border-top-style:dashed!important}.yet li{color:var(--soft)}
 ul.docs{list-style:none;padding:0;margin:12px 0 0}ul.docs li{padding:8px 0}ul.docs span{color:var(--soft);font-size:15px}
-/* 티키타카 속 들여다보기 */
+/* 티키 속 들여다보기 */
 .order,.peeks>section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;min-width:0}.order{margin-top:18px}
 .four{list-style:none;margin:12px 0 16px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}.four li{counter-increment:s;border-top:2.5px solid var(--core);padding-top:8px;font-size:14px}.four b{font-weight:600;font-size:15px;display:block}.four b::before{content:counter(s) ". ";color:var(--core)}.four span{color:var(--soft)}
 .bub{width:fit-content;max-width:88%;margin:8px 0;padding:8px 13px;border-radius:4px 14px 14px 14px;background:var(--core-bg);font-size:15px}.bub.you{margin-left:auto;border-radius:14px 4px 14px 14px;background:var(--in-bg)}.bub small{display:block;font-size:12px;color:var(--soft)}.bub.found{background:none;border:1px dashed var(--core);margin-left:18px;font-size:14px}.order .bub.you{margin-left:0;border-radius:4px 14px 14px 14px}
@@ -87,7 +87,7 @@ ul.docs{list-style:none;padding:0;margin:12px 0 0}ul.docs li{padding:8px 0}ul.do
 .side button.rel{border-color:var(--core);background:var(--core-bg)}.side button[aria-pressed=true]{background:var(--core);border-color:var(--core);color:var(--bg)}.side button[aria-pressed=true] small{color:inherit}
 #about{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);max-width:860px;font-size:15px}#about b{font-weight:600}#about code{font:13px/1.5 ui-monospace,Consolas,monospace;color:var(--soft);display:block;margin-bottom:4px}
 @media(max-width:759px){.map{grid-template-columns:1fr}.go{transform:rotate(90deg);margin:8px 0}.can{grid-template-columns:1fr}h1{font-size:23px}
-.sys{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px;align-items:stretch;grid-template-areas:"s1 s3" "a1 a2" "s2 s2" "a3 a3" "s5 s5" "a4 a5" "s4 s6" "s7 s7"}.a6{display:none!important}.s7{margin-top:10px}.node{padding:12px}.link{flex-direction:row;justify-content:center;gap:0;padding:8px 0}.link.down{gap:12px}.link:not(.down) svg{width:44px;transform:rotate(90deg);margin:16px -12px}.link.a4 svg{transform:rotate(-90deg)}
+.sys{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px;align-items:stretch;grid-template-areas:"s1 s3" "a1 a2" "s2 s2" "a3 a3" "s5 s5" "a4 a5" "s4 s6" "s7 s7" "s8 s8"}.stack{display:contents}.stack>.s4{grid-area:s4}.stack>.s7{grid-area:s7}.a6{display:none!important}.s7,.s8{margin-top:10px}.node{padding:12px}.link{flex-direction:row;justify-content:center;gap:0;padding:8px 0}.link.down{gap:12px}.link:not(.down) svg{width:44px;transform:rotate(90deg);margin:16px -12px}.link.a4 svg{transform:rotate(-90deg)}
 .four,.gest{grid-template-columns:1fr 1fr}.habit{grid-template-columns:1fr}.peeks{grid-template-columns:minmax(0,1fr)}.order,.peeks>section{padding:14px}.cand q{flex-basis:200px}
 .cast{grid-template-columns:1fr 62px 1fr;gap:6px}.cast button:last-child{grid-column:1/-1;flex-direction:row;gap:12px;justify-content:flex-start}.cast button:last-child svg{width:56px}.tie{font-size:12px}.side button{padding:6px 8px;gap:8px;font-size:14px}.side button svg{width:26px;height:33px}.side small{font-size:12px}}
 /* 오래 가는 기억 */
@@ -96,29 +96,32 @@ ul.docs{list-style:none;padding:0;margin:12px 0 0}ul.docs li{padding:8px 0}ul.do
 @media(max-width:759px){.long{grid-template-columns:1fr}}
 </style></head><body>
 <h1>티키타카 설계도</h1>
-<p class="soft">AI 캐릭터가 채팅에 답하고, 둘이 떠들고, 웹페이지와 게임을 보며 방송해요. 티키타카가 할 말을 정하고, 방송 프로그램이 캐릭터로 보여 줘요.</p>
-<p class="soft">집에서 둘이 대화하는 다음 단계 그림은 <a href="home.html">티키타카 홈 확장 설계도</a>에 있어요.</p>
+<p class="soft">AI 캐릭터가 채팅에 답하고, 둘이 떠들고, 웹페이지와 게임을 보며 방송해요. <b>티키</b>가 할 말을 정하고, <b>타카-라이브</b>가 캐릭터로 보여 줘요. 둘을 합쳐 티키타카예요.</p>
+<p class="soft">집에서 둘이 대화하는 다음 단계 그림은 <a href="home.html">타카-홈 확장 설계도</a>에 있어요.</p>
 
 <h2 style="margin-top:32px">시스템 구성</h2>
-<p class="soft">프로그램은 두 개예요. 캐릭터가 할 말을 만들고, 티키타카 방송이 그걸 보여 줘요. 점선 칸은 바깥에서 빌려 쓰는 거예요.</p>
+<p class="soft">프로그램은 두 개예요. 티키가 할 말을 만들고, 타카-라이브가 그걸 보여 줘요. 나는 조종판에서 방송을 다뤄요. 점선 칸은 바깥에서 빌려 쓰는 거예요.</p>
 <div class="sys">
 <div class="node ext s1"><h3>AI</h3><p>대사를 쓰고 고르는 두뇌</p><ul><li><b>시험할 때</b> ChatGPT 로그인</li><li><b>진짜 방송 때</b> 딥시크 (OpenRouter)</li></ul></div>
 <div class="link a1"><span>상황 보내기</span><svg viewBox="0 0 60 12" aria-hidden="true"><path d="M2 6h56M8 1L2 6l6 5M52 1l6 5-6 5"/></svg><span>대사 받기</span></div>
-<div class="node core s2"><h3>캐릭터</h3><p>무엇을 하고 뭐라고 말할지 정해요. 핵심 엔진 티키타카예요</p><dl><dt>깃허브</dt><dd><a href="https://github.com/amuro33/tikitaka">github.com/amuro33/tikitaka</a> <i>비공개</i></dd><dt>켜지는 주소</dt><dd>localhost:5195</dd></dl></div>
+<div class="node core s2"><h3>티키 <i>캐릭터</i></h3><p>무엇을 하고 뭐라고 말할지 정하는 핵심 엔진이에요</p><dl><dt>깃허브</dt><dd><a href="https://github.com/amuro33/tikitaka">github.com/amuro33/tikitaka</a> <i>비공개</i></dd><dt>켜지는 주소</dt><dd>localhost:5195</dd></dl></div>
 <div class="link a2"><span>읽기</span><svg viewBox="0 0 60 12" aria-hidden="true"><path d="M2 6h56M8 1L2 6l6 5M52 1l6 5-6 5"/></svg><span>적어 두기</span></div>
-<div class="node s3"><h3>글과 기록</h3><p>티키타카 폴더 안에 있어요</p><ul><li class="ic" data-ic="MD">캐릭터 글, 스킬 설명서</li><li class="ic" data-ic="JSON">밈 창고, 방송 기록, 적용한 제안</li></ul></div>
+<div class="node s3"><h3>글과 기록</h3><p>티키 폴더 안에 있어요</p><ul><li class="ic" data-ic="MD">캐릭터 글, 스킬 설명서</li><li class="ic" data-ic="JSON">밈 창고, 방송 기록, 적용한 제안</li></ul></div>
 <div class="link down a3"><span>무슨 일이<br>있었는지</span><svg viewBox="0 0 12 44" aria-hidden="true"><path d="M6 2v40M1 8l5-6 5 6M1 36l5 6 5-6"/></svg><span>할 말과<br>감정</span></div>
+<div class="stack">
 <div class="node ext s4"><h3>목소리, 게임, 웹</h3><p>방송에 쓰는 재료</p><ul><li><b>목소리</b> 일레븐랩스</li><li><b>게임</b> <a href="https://timeleap.586lab.com/">K-타임리프 2000</a></li><li><b>웹페이지</b> 주소를 넣은 곳</li></ul></div>
-<div class="link a4"><span>가져오기</span><svg viewBox="0 0 60 12" aria-hidden="true"><path d="M2 6h56M52 1l6 5-6 5"/></svg></div>
-<div class="node out s5"><div class="heads" id="heads"></div><h3>티키타카 방송</h3><p>말을 캐릭터의 모습, 목소리, 화면으로 바꿔요</p><dl><dt>깃허브</dt><dd><a href="https://github.com/amuro33/tikitaka-live">github.com/amuro33/tikitaka-live</a> <i>비공개</i></dd><dt>켜지는 주소</dt><dd>localhost:5196</dd></dl></div>
-<div class="link a5"><span>보여 주기</span><svg viewBox="0 0 60 12" aria-hidden="true"><path d="M2 6h56M8 1L2 6l6 5M52 1l6 5-6 5"/></svg><span>채팅, 후원</span></div>
-<div class="node s6"><h3>보는 곳</h3><p>모두 브라우저로 열어요</p><ul><li><b>방송 화면</b> <a href="http://localhost:5196/">localhost:5196</a></li><li><b>조종판</b> <a href="img/studio.webp">그림 보기</a> 이 컴퓨터만</li><li><b>OBS용 화면</b> /?obs</li><li><b>옆 컴퓨터</b> 같은 공유기만</li></ul></div>
-<div class="link down a6"><span>불러오기</span><svg viewBox="0 0 12 44" aria-hidden="true"><path d="M6 2v40M1 8l5-6 5 6"/></svg></div>
-<div class="node s7"><h3>모델과 에셋</h3><p>티키타카 방송 폴더 안에 있어요</p><ul>
+<div class="node s7"><h3>모델과 에셋</h3><p>타카-라이브 폴더 안에 있어요</p><ul>
 <li class="ic" data-ic="VRM"><span><b>캐릭터 모델</b> 루미, 미이(에쿠) <em>이 컴퓨터에만</em></span></li>
 <li class="ic" data-ic="동작"><span><b>동작과 표정</b> 몸짓, 미이 표정 <em>이 컴퓨터에만</em></span></li>
 <li class="ic" data-ic="그림"><span><b>배경</b> 혼자용 4장, 합방용 3장 <em class="g">깃허브에 있음</em></span></li>
 <li class="ic" data-ic="음악"><span><b>배경음악</b> MusMus <em class="g">깃허브에 있음</em></span></li></ul></div>
+</div>
+<div class="link a4"><span>가져오기</span><svg viewBox="0 0 60 12" aria-hidden="true"><path d="M2 6h56M52 1l6 5-6 5"/></svg></div>
+<div class="node out s5"><div class="heads" id="heads"></div><h3>타카-라이브</h3><p>말을 캐릭터의 모습, 목소리, 화면으로 바꿔요</p><dl><dt>깃허브</dt><dd><a href="https://github.com/amuro33/tikitaka-live">github.com/amuro33/tikitaka-live</a> <i>비공개</i></dd><dt>켜지는 주소</dt><dd>localhost:5196</dd></dl></div>
+<div class="link a5"><span>보여 주기</span><svg viewBox="0 0 60 12" aria-hidden="true"><path d="M2 6h56M8 1L2 6l6 5M52 1l6 5-6 5"/></svg><span>채팅, 후원</span></div>
+<div class="node s6"><h3>보는 곳</h3><p>모두 브라우저로 열어요</p><ul><li><b>방송 화면</b> <a href="http://localhost:5196/">localhost:5196</a></li><li><b>OBS용 화면</b> /?obs</li><li><b>옆 컴퓨터</b> 같은 공유기만</li></ul></div>
+<div class="link down a6"><span>켜고 끄기,<br>시키기</span><svg viewBox="0 0 12 44" aria-hidden="true"><path d="M6 2v40M1 8l5-6 5 6M1 36l5 6 5-6"/></svg><span>지금<br>방송 상태</span></div>
+<div class="node s8"><h3>조종판</h3><p>내가 방송을 다루는 곳이에요. 이 컴퓨터에서만 열려요</p><ul><li><b>방송</b> 켜고 끄기, 출연자, 배경, 의상</li><li><b>같이 하기</b> 웹페이지 보기, 게임 방송</li><li><b>맞추기</b> 소리 크기, OBS로 녹화와 송출</li><li><b>시험하기</b> 채팅, 후원, 표정, 몸 연기</li></ul><dl><dt>켜지는 주소</dt><dd><a href="img/studio.webp">그림 보기</a></dd></dl></div>
 </div>
 <div class="keep"><h3>깃허브에 안 올라가는 것</h3><p>새 컴퓨터로 옮길 때는 따로 챙겨야 해요.</p><ul><li>캐릭터 모델, 동작, 표정 파일</li><li>AI와 목소리 열쇠</li><li>방송 기록</li><li>하던 게임</li></ul></div>
 
@@ -132,7 +135,7 @@ ul.docs{list-style:none;padding:0;margin:12px 0 0}ul.docs li{padding:8px 0}ul.do
 <details name="m"><summary>오늘 날짜와 유행</summary><p>계절과 기념일, 밈 창고, 요즘 화제를 알고 있다가 가끔 꺼내요.</p></details>
 </div>
 <svg class="go" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15M10 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-<div class="part core"><h3>티키타카</h3><p>핵심 엔진. 무엇을 하고 뭐라고 말할지 정해요</p>
+<div class="part core"><h3>티키</h3><p>핵심 엔진. 무엇을 하고 뭐라고 말할지 정해요</p>
 <h4 style="margin-top:0">갈아 끼우는 것</h4>
 <div class="slots">
 <details name="m"><summary>캐릭터</summary><p>성격, 말투, 나이대, 하면 안 되는 말. 루미, 미이, 모과가 있어요.</p></details>
@@ -148,7 +151,7 @@ ul.docs{list-style:none;padding:0;margin:12px 0 0}ul.docs li{padding:8px 0}ul.do
 <details name="m" style="margin:0"><summary>기억과 자가반성</summary><p>지난 방송에서 한 말을 기억하고, 방송이 끝나면 돌아보며 고칠 점을 제안해요. 제안은 직접 적용한 것만 쓰여요.</p></details>
 </div>
 <svg class="go" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15M10 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-<div class="part out"><h3>티키타카 방송</h3><p>말을 캐릭터의 모습과 소리로 바꿔요</p>
+<div class="part out"><h3>타카-라이브</h3><p>말을 캐릭터의 모습과 소리로 바꿔요</p>
 <details name="m"><summary>얼굴과 몸</summary><p>3D 모델이 감정에 맞는 표정과 몸짓을 해요. 루미와 미이의 모델이 달라요.</p></details>
 <details name="m"><summary>목소리와 입 모양</summary><p>대사를 목소리로 읽고, 소리에 맞춰 입을 움직여요.</p></details>
 <details name="m"><summary>방송 화면</summary><p>배경, 자막, 채팅창, 후원 알림, 음악. OBS에서 그대로 쓸 수 있어요.</p></details>
@@ -162,7 +165,7 @@ ul.docs{list-style:none;padding:0;margin:12px 0 0}ul.docs li{padding:8px 0}ul.do
 <div class="tabs" role="group" aria-label="상황 고르기"></div>
 <ol id="flow" aria-live="polite"></ol><p id="say"></p>
 
-<h2>티키타카 속 들여다보기</h2>
+<h2>티키 속 들여다보기</h2>
 <p class="soft">말 한마디가 나올 때 안에서 하는 일이에요. 대사와 대화는 설명하려고 지은 예시예요.</p>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ptr" viewBox="0 0 20 26" overflow="visible"><path d="M2 1.5v19l4.6-4.3 3 7 3.3-1.4-3-6.9 6.4-.3z" fill="#fff" stroke="#2b2b33" stroke-width="1.8" stroke-linejoin="round"/></symbol></svg>
 <section class="order" id="order"><h3>대사 순서</h3>
@@ -223,10 +226,10 @@ ul.docs{list-style:none;padding:0;margin:12px 0 0}ul.docs li{padding:8px 0}ul.do
 <p class="soft" style="margin-top:14px">시청자가 한 말과 닉네임은 여기에 남기지 않아요. 벡터 DB는 기억이 수천 개로 늘고 꼬리표로 못 찾는 일이 잦아지면 그때 붙여요.</p>
 
 <h2>더 자세한 내용</h2>
-<ul class="docs"><li><a href="home.html">티키타카 홈 확장 설계도</a> <span>방송이 아니라 집에서 마이크와 채팅으로 둘이 대화하기. 아직 만들기 전이에요</span></li><li><a href="emotion.html">감정 모형</a> <span>쌓이는 감정, 나이대, 계절을 눌러 보기</span></li></ul>
+<ul class="docs"><li><a href="home.html">타카-홈 확장 설계도</a> <span>방송이 아니라 집에서 마이크와 채팅으로 둘이 대화하기. 아직 만들기 전이에요</span></li><li><a href="emotion.html">감정 모형</a> <span>쌓이는 감정, 나이대, 계절을 눌러 보기</span></li></ul>
 <script>
-// 상황마다 [어디서, 무슨 일, 덧붙임]. 어디서: me 방송하는 사람, in 들어옴, core 티키타카, out 방송
-const W={me:'나',in:'들어옴',core:'티키타카',out:'방송'}
+// 상황마다 [어디서, 무슨 일, 덧붙임]. 어디서: me 방송하는 사람, in 들어옴, core 티키, out 방송
+const W={me:'나',in:'들어옴',core:'티키',out:'방송'}
 const FLOW={
 '채팅이 왔을 때':[[['in','시청자가 말을 걸어요','닉네임은 AI에게 보내지 않아요'],['core','대사를 여러 개 써요','하던 얘기와 그날 기분을 같이 봐요'],['core','거르고 하나를 골라요','했던 말과 위험한 말은 여기서 빠져요'],['out','표정을 지으며 말해요','목소리, 입 모양, 마우스가 같이 움직여요']],'채팅이 없으면 캐릭터가 먼저 이야기를 꺼내요. 그래도 조용하면 꾸벅꾸벅 졸고, 채팅이 오면 깨요.'],
 '둘이 합방할 때':[[['core','이야기 한 판을 통째로 써요','7~9줄이에요. 한 줄씩 지으면 얘기가 쌓이지 않아요'],['out','둘이 번갈아 말해요','한 명이 말하면 다른 한 명은 들어요'],['core','말하는 동안 다음 판을 써 둬요','그래서 쉬지 않고 이어져요'],['in','채팅이나 후원이 끼어들어요',''],['out','둘이 두세 줄로 답하고 돌아와요','']],'둘이 어떤 사이인지는 캐릭터에 적어 둬요. 서로 원하는 게 달라야 재밌어요.'],
@@ -296,7 +299,7 @@ const fb=f=>`<button type="button" data-f="${f}">${f==='info'?icon('JSON','#8a5a
 $('#files').innerHTML='<h3>캐릭터 글</h3>'+ALL.map(fb).join('')+'<h3>스킬 글</h3>'+['web','game'].map(fb).join('')
 $('#jobs').innerHTML='<h3>이 글을 읽고 하는 일</h3>'+Object.keys(JOB).map(j=>`<button type="button" data-j="${j}"><span>${JOB[j][0]}<small>${JOB[j][1]}</small></span></button>`).join('')
 $('#heads').innerHTML=PIC.lumi+PIC.mio;document.querySelectorAll('[data-ic]').forEach(e=>e.insertAdjacentHTML('afterbegin',icon(e.dataset.ic,{MD:'#1f6f5c',JSON:'#8a5a12'}[e.dataset.ic]||'#3d5a9e')))
-// ---- 티키타카 속 들여다보기 ---- 값은 engine/의 store, season, beat, opening과 packs/에서 옮겼다
+// ---- 티키 속 들여다보기 ---- 값은 engine/의 store, season, beat, opening과 packs/에서 옮겼다
 const decay=half=>'M'+Array.from({length:49},(_,i)=>`${(8+i*284/48).toFixed(1)} ${(78-66*.5**(i/4/half)).toFixed(1)}`).join('L')
 $('#d1').setAttribute('d',decay(2));$('#d2').setAttribute('d',decay(12))
 $('#ages').innerHTML='<b></b>'+[10,20,30,40,50,60].map(a=>`<span>${a}대</span>`).join('')+[['lumi',2,2],['mio',2,2],['mogwa',3,2]].map(([c,from,n])=>`<b>${CAST[c][0]}</b><i style="grid-column:${from+1}/span ${n}"></i>${from+n<7?`<span style="grid-column:${from+n+1}/-1"></span>`:''}`).join('')
